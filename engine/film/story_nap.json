@@ -1,0 +1,595 @@
+{
+ "duration": 38.9,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every day at two PM, this office turns into zombies.",
+   "start": 0.15,
+   "end": 3.426,
+   "words": [
+    {
+     "w": "Every",
+     "t": 0.15
+    },
+    {
+     "w": "day",
+     "t": 0.719
+    },
+    {
+     "w": "at",
+     "t": 0.943
+    },
+    {
+     "w": "two",
+     "t": 1.167
+    },
+    {
+     "w": "PM,",
+     "t": 1.391
+    },
+    {
+     "w": "this",
+     "t": 1.616
+    },
+    {
+     "w": "office",
+     "t": 1.84
+    },
+    {
+     "w": "turns",
+     "t": 2.409
+    },
+    {
+     "w": "into",
+     "t": 2.633
+    },
+    {
+     "w": "zombies.",
+     "t": 3.029
+    }
+   ]
+  },
+  {
+   "id": "kev",
+   "text": "Kevin's fix? An hour-long nap under his desk.",
+   "start": 3.632,
+   "end": 6.342,
+   "words": [
+    {
+     "w": "Kevin's",
+     "t": 3.632
+    },
+    {
+     "w": "fix?",
+     "t": 4.097
+    },
+    {
+     "w": "An",
+     "t": 4.36
+    },
+    {
+     "w": "hour-long",
+     "t": 4.623
+    },
+    {
+     "w": "nap",
+     "t": 5.088
+    },
+    {
+     "w": "under",
+     "t": 5.351
+    },
+    {
+     "w": "his",
+     "t": 5.816
+    },
+    {
+     "w": "desk.",
+     "t": 6.079
+    }
+   ]
+  },
+  {
+   "id": "groggy",
+   "text": "He woke up feeling ten times worse.",
+   "start": 6.548,
+   "end": 8.347,
+   "words": [
+    {
+     "w": "He",
+     "t": 6.548
+    },
+    {
+     "w": "woke",
+     "t": 6.727
+    },
+    {
+     "w": "up",
+     "t": 7.043
+    },
+    {
+     "w": "feeling",
+     "t": 7.221
+    },
+    {
+     "w": "ten",
+     "t": 7.537
+    },
+    {
+     "w": "times",
+     "t": 7.716
+    },
+    {
+     "w": "worse.",
+     "t": 8.032
+    }
+   ]
+  },
+  {
+   "id": "deep",
+   "text": "Nap longer than about thirty minutes and you sink into deep sleep...",
+   "start": 8.553,
+   "end": 12.073,
+   "words": [
+    {
+     "w": "Nap",
+     "t": 8.553
+    },
+    {
+     "w": "longer",
+     "t": 8.766
+    },
+    {
+     "w": "than",
+     "t": 9.14
+    },
+    {
+     "w": "about",
+     "t": 9.352
+    },
+    {
+     "w": "thirty",
+     "t": 9.726
+    },
+    {
+     "w": "minutes",
+     "t": 10.102
+    },
+    {
+     "w": "and",
+     "t": 10.639
+    },
+    {
+     "w": "you",
+     "t": 10.85
+    },
+    {
+     "w": "sink",
+     "t": 11.063
+    },
+    {
+     "w": "into",
+     "t": 11.275
+    },
+    {
+     "w": "deep",
+     "t": 11.649
+    },
+    {
+     "w": "sleep...",
+     "t": 11.861
+    }
+   ]
+  },
+  {
+   "id": "fog",
+   "text": "and waking up from deep sleep leaves you groggy for up to an hour.",
+   "start": 12.28,
+   "end": 15.458,
+   "words": [
+    {
+     "w": "and",
+     "t": 12.28
+    },
+    {
+     "w": "waking",
+     "t": 12.474
+    },
+    {
+     "w": "up",
+     "t": 12.819
+    },
+    {
+     "w": "from",
+     "t": 13.014
+    },
+    {
+     "w": "deep",
+     "t": 13.208
+    },
+    {
+     "w": "sleep",
+     "t": 13.404
+    },
+    {
+     "w": "leaves",
+     "t": 13.599
+    },
+    {
+     "w": "you",
+     "t": 13.944
+    },
+    {
+     "w": "groggy",
+     "t": 14.138
+    },
+    {
+     "w": "for",
+     "t": 14.484
+    },
+    {
+     "w": "up",
+     "t": 14.679
+    },
+    {
+     "w": "to",
+     "t": 14.874
+    },
+    {
+     "w": "an",
+     "t": 15.068
+    },
+    {
+     "w": "hour.",
+     "t": 15.263
+    }
+   ]
+  },
+  {
+   "id": "dave",
+   "text": "Dave did something weirder.",
+   "start": 15.665,
+   "end": 17.015,
+   "words": [
+    {
+     "w": "Dave",
+     "t": 15.665
+    },
+    {
+     "w": "did",
+     "t": 16.003
+    },
+    {
+     "w": "something",
+     "t": 16.193
+    },
+    {
+     "w": "weirder.",
+     "t": 16.677
+    }
+   ]
+  },
+  {
+   "id": "drink",
+   "text": "He chugged a coffee... then went straight to sleep.",
+   "start": 17.222,
+   "end": 19.871,
+   "words": [
+    {
+     "w": "He",
+     "t": 17.222
+    },
+    {
+     "w": "chugged",
+     "t": 17.473
+    },
+    {
+     "w": "a",
+     "t": 17.918
+    },
+    {
+     "w": "coffee...",
+     "t": 18.169
+    },
+    {
+     "w": "then",
+     "t": 18.614
+    },
+    {
+     "w": "went",
+     "t": 18.865
+    },
+    {
+     "w": "straight",
+     "t": 19.117
+    },
+    {
+     "w": "to",
+     "t": 19.368
+    },
+    {
+     "w": "sleep.",
+     "t": 19.62
+    }
+   ]
+  },
+  {
+   "id": "mock",
+   "text": "Kevin said, \"That's not how coffee works, Dave.\"",
+   "start": 20.078,
+   "end": 22.457,
+   "words": [
+    {
+     "w": "Kevin",
+     "t": 20.078
+    },
+    {
+     "w": "said,",
+     "t": 20.486
+    },
+    {
+     "w": "\"That's",
+     "t": 20.717
+    },
+    {
+     "w": "not",
+     "t": 20.948
+    },
+    {
+     "w": "how",
+     "t": 21.178
+    },
+    {
+     "w": "coffee",
+     "t": 21.41
+    },
+    {
+     "w": "works,",
+     "t": 21.818
+    },
+    {
+     "w": "Dave.\"",
+     "t": 22.049
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "text": "But caffeine takes about twenty minutes to kick in.",
+   "start": 22.664,
+   "end": 25.137,
+   "words": [
+    {
+     "w": "But",
+     "t": 22.664
+    },
+    {
+     "w": "caffeine",
+     "t": 22.836
+    },
+    {
+     "w": "takes",
+     "t": 23.273
+    },
+    {
+     "w": "about",
+     "t": 23.577
+    },
+    {
+     "w": "twenty",
+     "t": 23.881
+    },
+    {
+     "w": "minutes",
+     "t": 24.185
+    },
+    {
+     "w": "to",
+     "t": 24.621
+    },
+    {
+     "w": "kick",
+     "t": 24.793
+    },
+    {
+     "w": "in.",
+     "t": 24.965
+    }
+   ]
+  },
+  {
+   "id": "alarm",
+   "text": "So Dave woke up at twenty minutes, right before deep sleep, just as the caffeine hit.",
+   "start": 25.344,
+   "end": 29.928,
+   "words": [
+    {
+     "w": "So",
+     "t": 25.344
+    },
+    {
+     "w": "Dave",
+     "t": 25.543
+    },
+    {
+     "w": "woke",
+     "t": 25.897
+    },
+    {
+     "w": "up",
+     "t": 26.251
+    },
+    {
+     "w": "at",
+     "t": 26.451
+    },
+    {
+     "w": "twenty",
+     "t": 26.652
+    },
+    {
+     "w": "minutes,",
+     "t": 27.005
+    },
+    {
+     "w": "right",
+     "t": 27.513
+    },
+    {
+     "w": "before",
+     "t": 27.713
+    },
+    {
+     "w": "deep",
+     "t": 28.22
+    },
+    {
+     "w": "sleep,",
+     "t": 28.42
+    },
+    {
+     "w": "just",
+     "t": 28.62
+    },
+    {
+     "w": "as",
+     "t": 28.821
+    },
+    {
+     "w": "the",
+     "t": 29.021
+    },
+    {
+     "w": "caffeine",
+     "t": 29.221
+    },
+    {
+     "w": "hit.",
+     "t": 29.728
+    }
+   ]
+  },
+  {
+   "id": "study",
+   "text": "In a driving study, coffee nappers made fewer mistakes than coffee or a nap alone.",
+   "start": 30.135,
+   "end": 34.765,
+   "words": [
+    {
+     "w": "In",
+     "t": 30.135
+    },
+    {
+     "w": "a",
+     "t": 30.333
+    },
+    {
+     "w": "driving",
+     "t": 30.53
+    },
+    {
+     "w": "study,",
+     "t": 30.879
+    },
+    {
+     "w": "coffee",
+     "t": 31.228
+    },
+    {
+     "w": "nappers",
+     "t": 31.577
+    },
+    {
+     "w": "made",
+     "t": 31.927
+    },
+    {
+     "w": "fewer",
+     "t": 32.276
+    },
+    {
+     "w": "mistakes",
+     "t": 32.625
+    },
+    {
+     "w": "than",
+     "t": 33.126
+    },
+    {
+     "w": "coffee",
+     "t": 33.323
+    },
+    {
+     "w": "or",
+     "t": 33.672
+    },
+    {
+     "w": "a",
+     "t": 33.87
+    },
+    {
+     "w": "nap",
+     "t": 34.067
+    },
+    {
+     "w": "alone.",
+     "t": 34.264
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "text": "It's called a coffee nap. Kevin is still under the desk.",
+   "start": 35.472,
+   "end": 38.4,
+   "words": [
+    {
+     "w": "It's",
+     "t": 35.472
+    },
+    {
+     "w": "called",
+     "t": 35.68
+    },
+    {
+     "w": "a",
+     "t": 36.048
+    },
+    {
+     "w": "coffee",
+     "t": 36.256
+    },
+    {
+     "w": "nap.",
+     "t": 36.624
+    },
+    {
+     "w": "Kevin",
+     "t": 36.832
+    },
+    {
+     "w": "is",
+     "t": 37.2
+    },
+    {
+     "w": "still",
+     "t": 37.408
+    },
+    {
+     "w": "under",
+     "t": 37.616
+    },
+    {
+     "w": "the",
+     "t": 37.984
+    },
+    {
+     "w": "desk.",
+     "t": 38.192
+    }
+   ]
+  }
+ ],
+ "tempo": 1.066,
+ "gapBeforeEnd": 0.5
+}

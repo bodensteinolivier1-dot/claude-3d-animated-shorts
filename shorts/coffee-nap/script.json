@@ -1,0 +1,17 @@
+{
+ "title": "He Drank a Coffee, Then Took a Nap",
+ "lines": [
+  {"id": "hook", "vo": "Every day at two PM, this office turns into zombies."},
+  {"id": "kev", "vo": "Kevin's fix? An hour-long nap under his desk."},
+  {"id": "groggy", "vo": "He woke up feeling ten times worse."},
+  {"id": "deep", "vo": "Nap longer than about thirty minutes and you sink into deep sleep..."},
+  {"id": "fog", "vo": "and waking up from deep sleep leaves you groggy for up to an hour."},
+  {"id": "dave", "vo": "Dave did something weirder."},
+  {"id": "drink", "vo": "He chugged a coffee... then went straight to sleep."},
+  {"id": "mock", "vo": "Kevin said, \"That's not how coffee works, Dave.\""},
+  {"id": "why", "vo": "But caffeine takes about twenty minutes to kick in."},
+  {"id": "alarm", "vo": "So Dave woke up at twenty minutes, right before deep sleep, just as the caffeine hit."},
+  {"id": "study", "vo": "In a driving study, coffee nappers made fewer mistakes than coffee or a nap alone."},
+  {"id": "end", "vo": "It's called a coffee nap. Kevin is still under the desk."}
+ ]
+}
