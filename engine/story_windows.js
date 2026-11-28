@@ -35,6 +35,16 @@ export default async function story(ctx) {
   addFace('sleep', (g, F) => { blinkEyes(g, F); F.mO(g, 18, 215); });
   addFace('yawn', (g, F) => { blinkEyes(g, F); F.mOpen(g, 90, 130, 175, true); });
   addFace('bliss', (g, F) => { blinkEyes(g, F); F.brows(g, -0.3, -120, 32); F.mSmile(g, 80, 195, 0.55); });
+  const dEyes = (g, F, r = 17) => { g.fillStyle = F.IK; for (const sd of [-1, 1]) { g.beginPath(); g.arc(sd * F.EX * 1.15, -18, r, 0, 7); g.fill(); } };
+  const worried = (g, F) => { g.strokeStyle = F.IK; g.lineCap = 'round'; g.lineWidth = 30; for (const sd of [-1, 1]) { g.beginPath(); g.moveTo(sd * 45, -112); g.lineTo(sd * 165, -88); g.stroke(); } };
+  const wavyS = (g, F) => { g.strokeStyle = F.IK; g.lineWidth = 13; g.beginPath(); for (let i = 0; i <= 6; i++) g.lineTo(-48 + i * 16, 102 + (i % 2 ? -8 : 8)); g.stroke(); };
+  addFace('d_wide', (g, F) => { worried(g, F); dEyes(g, F, 15); smallO(g, 20, 24); });
+  addFace('d_pale', (g, F) => { worried(g, F); dEyes(g, F, 13); wavyS(g, F); F.sweat(g); });
+  addFace('d_palet', (g, F) => { worried(g, F); dEyes(g, F, 13); smallO(g, 30, 26); F.sweat(g); });
+  addFace('d_talk', (g, F) => { rcBrows(g, F); dEyes(g, F, 20); smallO(g, 28, 24); });
+  addFace('d_cold', (g, F) => { worried(g, F); dEyes(g, F, 14); wavyS(g, F); });
+  addFace('d_cold_t', (g, F) => { worried(g, F); dEyes(g, F, 14); g.fillStyle = '#fff'; g.strokeStyle = F.IK; g.lineWidth = 10; g.beginPath(); g.roundRect(-52, 86, 104, 34, 9); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-52, 103); g.lineTo(52, 103); g.stroke(); });
+  const DAVEF = { wide: 'd_wide', pale: 'd_pale', palet: 'd_palet', talk: 'd_talk', cold: 'd_cold', cold_t: 'd_cold_t' };
   const BLINKABLE = { calm: 'calm_b', calm_t: 'calm_tb', smug: 'smug_b', serious: 'calm_b', listen: 'calm_b' };
 
   // ---------- cast ----------
@@ -68,8 +78,7 @@ export default async function story(ctx) {
   // teal coworker: beret
   wear(XT, part(new THREE.CylinderGeometry(R0 * 1.0, R0 * 0.85, R0 * 0.22, 28), '#2b3a67', [R0 * 0.1, R0 * 0.85, -R0 * 0.05], [-0.25, 0, -0.18], [1, 1, 1], 0.05), part(new THREE.SphereGeometry(R0 * 0.07, 8, 6), '#2b3a67', [R0 * 0.1, R0 * 1.0, -R0 * 0.08]));
   // scarves on the people who feel the cold most
-  for (const [c, col, col2] of [[THUA, '#2fa36b', '#ffffff'], [XY, '#e8442a', '#f2cf2c']]) { const sc = new THREE.Group(); sc.add(part(new THREE.TorusGeometry(R0 * 0.55, R0 * 0.16, 10, 24), col, [0, 0, 0], [Math.PI / 2, 0, 0], [1, 1, 0.9], 0.06));
-    sc.add(part(new THREE.BoxGeometry(R0 * 0.22, R0 * 0.6, R0 * 0.08), col2, [R0 * 0.25, -R0 * 0.35, R0 * 0.5], [0.15, 0, 0.12], [1, 1, 1], 0.08)); sc.position.set(0, -R0 * 0.95, 0); c.head.add(sc); }
+  for (const [c, col, col2] of [[THUA, '#2fa36b', '#ffffff'], [XY, '#e8442a', '#f2cf2c']]) { const sc = new THREE.Group(); sc.add(part(new THREE.TorusGeometry(R0 * 0.55, R0 * 0.16, 10, 24), col, [0, 0, 0], [Math.PI / 2, 0, 0], [1, 1, 0.9], 0.06)); sc.position.set(0, -R0 * 0.95, 0); c.head.add(sc); }
   const CAST = [KEV, DAVE, THUA, TI, GREEN, ...XS];
   const ZB = Z - 6, ZD = Z - 2.9, CHZ = ZD - 0.55;
   const DX = 1.45;   // Dave's spot at the whiteboard (left end, chart on his left-hand side)
@@ -138,7 +147,7 @@ export default async function story(ctx) {
       const bars = [[180, 120, '#e8442a'], [360, 200, '#f2b02c'], [540, 290, '#2fa36b'], [720, 360, '#3d7be0']]; for (const [x, h, c] of bars) { wg.fillStyle = c; wg.fillRect(x, 440 - h, 110, h); }
       wg.strokeStyle = '#222'; wg.lineWidth = 8; wg.beginPath(); wg.moveTo(150, 445); wg.lineTo(880, 445); wg.stroke();
       wg.strokeStyle = '#e8442a'; wg.lineWidth = 10; wg.beginPath(); wg.moveTo(230, 300); wg.lineTo(410, 220); wg.lineTo(600, 140); wg.lineTo(790, 70); wg.stroke(); }
-    else if (mode === 'math') { wg.fillStyle = '#222'; wg.font = 'bold 210px InterB, sans-serif'; wg.fillText('2 + 2 = ?', 512, 320); }
+    else if (mode === 'math') { wg.fillStyle = '#222'; wg.font = 'bold 170px InterB, sans-serif'; wg.fillText('2 + 2 = ?', 512, 300); }
     else { wg.fillStyle = '#3d7be0'; wg.font = 'bold 54px InterB, sans-serif'; wg.fillText('TO DO:', 260, 110); wg.fillStyle = '#333'; wg.font = '44px InterB, sans-serif'; wg.textAlign = 'left'; wg.fillText('- Q4 pitch @ 3pm', 160, 200); wg.fillText('- fix printer', 160, 270); wg.fillText('- buy more coffee', 160, 340); }
     wbT.needsUpdate = true; };
 
@@ -181,7 +190,7 @@ export default async function story(ctx) {
   const card = (text, t0, t1, t, y = 300, sz = 120, col = '#ffe36b', rot = -0.03, shake = 0) => { if (t < t0 || t > t1) return; const k = backOut((t - t0) / 0.3) * clamp((t1 - t) / 0.2);
     og.save(); og.translate(WW / 2 + shake * Math.sin(t * 70) * 6 * K, y * K); og.scale(k * K, k * K); og.rotate(rot); og.font = `${sz}px Anton, sans-serif`; og.textAlign = 'center'; og.textBaseline = 'middle';
     og.lineJoin = 'round'; og.lineWidth = sz * 0.2; og.strokeStyle = '#111'; og.strokeText(text, 0, 0); og.fillStyle = col; og.fillText(text, 0, 0); og.restore(); };
-  const graph = (t0, t1, t) => { if (t < t0 || t > t1) return; const a = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.25), drop = eio(clamp((t - t0 - 1.3) / 1.2)), pop = backOut((t - t0) / 0.35);
+  const graph = (t0, t1, t) => { if (t < t0 || t > t1) return; const a = clamp((t - t0) / 0.3) * clamp((t1 - t) / 0.25), drop = eio(clamp((t - t0 - 0.5) / 1.0)), pop = backOut((t - t0) / 0.35);
     og.save(); og.globalAlpha = a; og.translate(WW / 2, 410 * K); og.scale(K * pop, K * pop); og.translate(-540, -410); og.fillStyle = 'rgba(255,255,255,0.94)'; og.strokeStyle = '#111'; og.lineWidth = 8; const bx = 150, by = 150, bw = 780, bh = 520;
     og.beginPath(); og.roundRect(bx, by, bw, bh, 28); og.fill(); og.stroke(); og.fillStyle = '#111'; og.font = '64px Anton, sans-serif'; og.textAlign = 'center'; og.fillText('THINKING SCORE', bx + bw / 2, by + 80);
     const bars = [['FRESH AIR', 1, '#2fa36b'], ['1,400 PPM', 1 - 0.5 * drop, '#e8442a']]; bars.forEach(([lab, v, c], i) => { const x = bx + 150 + i * 310, h = 250 * v; og.fillStyle = c; og.fillRect(x, by + 450 - h, 170, h); og.strokeRect(x, by + 450 - h, 170, h);
@@ -190,14 +199,20 @@ export default async function story(ctx) {
     og.restore(); };
   const ppm = (t0, t1, t) => { if (t < t0 || t > t1) return; const v = Math.round((400 + 1000 * eio(clamp((t - t0 - 0.4) / 3.6))) / 10) * 10, hot = v >= 1400;
     card('CO₂ IN THE ROOM', t0, t1, t, 190, 84, '#ffffff', 0); card(`${v.toLocaleString('en-US')} PPM`, t0 + 0.15, t1, t, 340, 150, hot ? '#ff5a3c' : '#ffe36b', -0.02, hot ? 1 : 0); };
+  const molecule = (t0, t1, t) => { if (t < t0 || t > t1) return; const k = backOut((t - t0) / 0.35) * clamp((t1 - t) / 0.25), wob = Math.sin(t * 6) * 0.08;
+    og.save(); og.translate(WW / 2, 380 * K); og.scale(K * k, K * k); og.rotate(wob); og.lineWidth = 9; og.strokeStyle = '#1a1014';
+    for (const sd of [-1, 1]) for (const o of [-14, 14]) { og.beginPath(); og.moveTo(sd * 60, o); og.lineTo(sd * 150, o); og.stroke(); }
+    for (const [x, r, col, lab] of [[-190, 82, '#ff5a4a', 'O'], [0, 92, '#3a3a44', 'C'], [190, 82, '#ff5a4a', 'O']]) { og.fillStyle = col; og.beginPath(); og.arc(x, 0, r, 0, 7); og.fill(); og.stroke();
+      og.fillStyle = 'rgba(255,255,255,0.35)'; og.beginPath(); og.arc(x - r * 0.35, -r * 0.35, r * 0.25, 0, 7); og.fill(); og.fillStyle = '#fff'; og.font = '70px Anton, sans-serif'; og.textAlign = 'center'; og.textBaseline = 'middle'; og.fillText(lab, x, 4); }
+    og.rotate(-wob); og.font = '96px Anton, sans-serif'; og.lineWidth = 18; og.strokeText('CO₂', 0, -150); og.fillStyle = '#ffffff'; og.fillText('CO₂', 0, -150); og.restore(); };
   const flash = (t, t0, d = 0.12) => { if (t >= t0 && t < t0 + d) { og.fillStyle = `rgba(255,255,255,${0.7 * (1 - (t - t0) / d)})`; og.fillRect(0, 0, WW, HH); } };
 
   // ---------- pose helpers ----------
-  const COLD = new THREE.Color('#b9dcff');
-  const chill = (c, k) => { if (k > 0) c.hm.material.uniforms.base.value.copy(c.tint).lerp(COLD, k * 0.5); };
+  const COLD = new THREE.Color('#d8ecff');
+  const chill = (c, k) => { if (k > 0) c.hm.material.uniforms.base.value.copy(c.tint).lerp(COLD, k * 0.3); };
   const SC = 0.8; const squash = (c, k) => { c.root.scale.set(SC * (1 + 0.5 * k), SC * (1 - k), SC * (1 + 0.5 * k)); };   // k>0 squash, k<0 stretch
   const blinkAt = (c, t) => { const i = CAST.indexOf(c), p = 2.6 + hash(i, 9) * 1.6, ph = (t + hash(i, 10) * 3) % p; return ph < 0.11; };
-  const mood = (c, m, t) => face(c, blinkAt(c, t) && BLINKABLE[m] ? BLINKABLE[m] : m);
+  const mood = (c, m, t) => { if (c === DAVE && DAVEF[m]) m = DAVEF[m]; face(c, blinkAt(c, t) && BLINKABLE[m] ? BLINKABLE[m] : m); };
   const speak = (c, t, open, closed) => { const a = amp(t); c._talk = a; mood(c, a > 0.18 ? open : closed, t); headTurn(c, 0, 0.05 * Math.sin(t * 9) * clamp(a)); };
   const stand = (c, x, z, ry, t) => { place(c, x, z, ry, FY); c.root.scale.setScalar(SC); idle(c, t); headTurn(c, 0.07 * Math.sin(t * 1.3 + c.phase * 3), 0.03 * Math.sin(t * 1.9 + c.phase)); };
   const walk = (c, P, t0, t1, t, spd = 1.25) => { const k = seg(t, t0, t1), L = []; let tot = 0; for (let i = 1; i < P.length; i++) { L.push(P[i].distanceTo(P[i - 1])); tot += L[i - 1]; }
@@ -212,11 +227,11 @@ export default async function story(ctx) {
   const windowGrab = (c, k) => { for (const s of ['Left', 'Right']) arm(c, s, Lw(c, (s === 'Left' ? 1 : -1) * 0.28, 1.05 + 0.75 * k, 0.42)); };
   const mouthP = c => headC(c).add(dirW(c, 0, 0, 1).multiplyScalar(0.25)).add(V(0, -0.08, 0));
   // particles from mouths
-  const breath = (pool, base, list, t, period, life, tex) => { list.forEach((c, ci) => { const m = mouthP(c), f = dirW(c, 0, 0, 1); for (let j = 0; j < 4; j++) { const s = pool[base + ci * 4 + j]; if (!s) continue;
+  const breath = (pool, base, list, t, period, life, tex, k = 1) => { list.forEach((c, ci) => { const m = mouthP(c), f = dirW(c, 0, 0, 1); for (let j = 0; j < 4; j++) { const s = pool[base + ci * 4 + j]; if (!s) continue;
       const u = (t + ci * 0.37) / period; let n = Math.floor(u); while (((n % 4) + 4) % 4 !== j) n--; const a = (u - n) * period; if (a < 0 || a > life) continue;
-      s.visible = true; s.position.copy(m).addScaledVector(f, 0.05 + a * 0.3).add(V(0.06 * Math.sin(a * 4 + j + ci), a * 0.28, 0)); const sc = tex === 'co2' ? 0.06 + a * 0.05 : 0.05 + a * 0.14; s.scale.setScalar(sc); s.material.opacity = (tex === 'co2' ? 1 : 0.55) * clamp(a * 5) * clamp((life - a) * 2.5); } }); };
+      s.visible = true; s.position.copy(m).addScaledVector(f, 0.05 + a * 0.3).add(V(0.06 * Math.sin(a * 4 + j + ci), a * 0.28, 0)); const sc = tex === 'co2' ? (0.06 + a * 0.05) * k : 0.05 + a * 0.14; s.scale.setScalar(sc); s.material.opacity = (tex === 'co2' ? 1 : 0.55) * clamp(a * 5) * clamp((life - a) * 2.5); } }); };
   const fill = (n, t) => { for (let i = 0; i < n && i < 120; i++) { const s = bubbles[80 + i]; s.visible = true; s.position.set(-8 + hash(i, 11) * 16, FY + 0.6 + hash(i, 12) * 3.1 + 0.08 * Math.sin(t * 1.3 + i), ZB + 0.5 + hash(i, 13) * 8); s.scale.setScalar(0.18 + hash(i, 14) * 0.15); s.material.opacity = 0.85; } };
-  const popOver = (i, c, t0, t1, t) => { const s = pops[i]; if (t < t0 || t > t1) return; const h = headC(c); s.visible = true; s.position.set(h.x + 0.22, h.y + 0.42 + 0.04 * Math.sin(t * 9), h.z); s.scale.setScalar(0.36 * backOut((t - t0) / 0.25)); };
+  const popOver = (i, c, t0, t1, t) => { const s = pops[i]; if (t < t0 || t > t1) return; const h = headC(c); s.visible = true; s.position.set(h.x + 0.22, h.y + 0.33 + 0.04 * Math.sin(t * 9), h.z); s.scale.setScalar(0.32 * backOut((t - t0) / 0.25)); };
   const zOver = (c, i, t) => { const h = headC(c); for (let j = 0; j < 3; j++) { const s = zs[i * 3 + j], a = (t * 0.6 + j / 3 + i * 0.2) % 1; s.visible = true; s.position.set(h.x + 0.15 + a * 0.25, h.y + 0.3 + a * 0.45, h.z); s.scale.setScalar(0.1 + a * 0.12); s.material.opacity = clamp(a * 4) * clamp((1 - a) * 3); } };
   const flyPapers = (t, t0, srcs) => { papers.forEach((p, i) => { const a = t - t0 - hash(i, 20) * 0.6; if (a < 0 || a > 3.2) { p.visible = false; return; } const s = srcs[i % srcs.length];
       p.visible = true; p.position.set(s.x + (hash(i, 21) - 0.5) * 1.2 + a * (hash(i, 22) - 0.5) * 1.6, FY + 1.1 + a * 0.9 - a * a * 0.22 + 0.15 * Math.sin(a * 5 + i), s.z + a * (1.2 + hash(i, 23) * 1.6)); p.rotation.set(a * (3 + i % 3), a * 2.3 + i, a * (2 + i % 4)); }); };
@@ -231,12 +246,12 @@ export default async function story(ctx) {
 
   // ---------- story beats (absolute times) ----------
   const B = {
-    walk0: 0.0, grab: 1.45, yank: 1.85, turn: 2.75, freeze: S('freeze') - 0.1, whipB: 4.95, mock: S('mock') - 0.1, inface: 6.9, reply: S('reply') - 0.1, rxn: 10.15,
+    walk0: 0.0, grab: 0.15, yank: 0.55, wide: 1.35, turn: 2.75, freeze: S('freeze') - 0.1, whipB: 4.95, mock: S('mock') - 0.1, inface: 6.9, reply: S('reply') - 0.1, rxn: 10.15,
     shut: S('shut') - 0.1, slam1: S('shut') + 0.25, cut2: S('shut') + 0.75, slam2: S('shut') + 1.05, clock: S('shut') + 1.55, pitch: S('pitch') - 0.1, hero: S('pitch') + 1.9,
     blank: S('blank') - 0.15, why: S('why') - 0.1, aud: S('why') + 1.8, ppm: S('ppm') - 0.1, top: S('ppm') + 2.5, study: S('study') - 0.1, plant: S('study') + 1.9,
     ana: S('analogy') - 0.1, stumble: S('analogy') + 1.9, morn: S('end') - 0.5, open: wt('end', 'opened') - 0.1, kev: E('end') - 0.05,
   };
-  const CUTS = [0, B.grab, B.yank, B.turn, B.freeze, B.mock, B.inface, B.reply, B.rxn, B.shut, B.slam1, B.cut2, B.slam2, B.clock, B.pitch, B.hero, B.blank, B.why, B.aud, B.ppm, B.top, B.study, B.plant + 0.45, B.ana, B.ana + 0.6, B.stumble, B.stumble + 1.1, B.morn, B.open - 0.6, B.open, B.kev].sort((a, b) => a - b);
+  const CUTS = [0, B.yank, B.wide, B.turn, B.freeze, B.mock, B.inface, B.reply, B.rxn, B.shut, B.slam1, B.cut2, B.slam2, B.clock, B.pitch, B.hero, B.blank, B.why, B.aud, B.ppm, B.top, B.study, B.plant + 0.45, B.ana, B.ana + 0.6, B.stumble, B.stumble + 1.1, B.morn, B.open - 0.6, B.open, B.open + 0.45, B.kev].sort((a, b) => a - b);
   // background coworkers: always busy (typing, pacing with papers, rummaging the shelf, reading a clipboard); shiver when it is cold
   const extras = (t, cold) => {
     const cz = (c, i) => { hug(c, t + i * 0.3); mood(c, Math.sin(t * 36 + i * 2) > 0 ? 'cold_t' : 'cold', t); chill(c, 1); };
@@ -257,7 +272,7 @@ export default async function story(ctx) {
     ['whoosh', B.study], ['thud', B.plant + 0.45], ['whoosh', B.ana + 0.2], ['thud', B.ana + 0.6], ['zip', B.ana + 0.9], ['bonk', B.stumble + 1.1], ['rooster', B.morn + 0.1], ['whoosh', B.open - 0.05], ['wind_gust', B.open], ['sting', B.kev + 0.6]];
   window.MUSIC = { stop: B.blank, science: B.why, morning: B.morn, end: DUR };
 
-  const TAKES = [[THUA, B.yank + 0.3], [TI, B.yank + 0.45], [XT, B.yank + 0.35], [XY, B.yank + 0.5], [XR, B.yank + 0.4], [DAVE, B.rxn, 0], [THUA, B.open + 0.35], [TI, B.open + 0.5], [XR, B.open + 0.45], [XY, B.open + 0.3]];
+  const TAKES = [[THUA, B.yank + 0.95], [TI, B.yank + 1.1], [XT, B.yank + 1.0], [XY, B.yank + 1.15], [XR, B.yank + 1.05], [DAVE, B.rxn, 0], [THUA, B.open + 0.35], [TI, B.open + 0.5], [XR, B.open + 0.45], [XY, B.open + 0.3]];
   const RED = new THREE.Color('#ff5a4a');
   const CREAM = new THREE.Color('#f6ead6'); ALL.forEach(c => c.tint && c.tint.copy(CREAM));   // warm cream heads like the reference
   const toonPass = (t) => { for (const c of ALL) { if (!c.root.visible) continue; const ph = c.phase || 0; let sy = 1 + 0.028 * Math.sin(t * 5.5 + ph * 4), up = 0;
@@ -288,12 +303,12 @@ export default async function story(ctx) {
       og.save(); og.translate(x, y); og.fillStyle = j % 2 ? '#ffe14d' : '#ffffff'; og.strokeStyle = INK; og.lineWidth = 3 * K; og.beginPath(); for (let i = 0; i < 8; i++) { const b = i / 8 * Math.PI * 2, rr = i % 2 ? r * 0.25 : r; og.lineTo(Math.cos(b) * rr, Math.sin(b) * rr); } og.closePath(); og.fill(); og.stroke(); og.restore(); } };
   const shiverLines = (c, t) => { if (!c.root.visible) return; const q = proj(c.root.position.clone().add(V(0, 0.75, 0))); if (!q.ok) return; og.save(); og.strokeStyle = INK; og.lineWidth = 5 * K; og.lineCap = 'round';
     for (const sd of [-1, 1]) for (let j = 0; j < 2; j++) { const x = q.x + sd * (q.m(0.42 + 0.1 * j) + 3 * K * Math.sin(t * 60 + j)), r = q.m(0.12); og.beginPath(); og.arc(x - sd * r, q.y - q.m(0.15 * j), r, sd > 0 ? -0.7 : Math.PI - 0.7, sd > 0 ? 0.7 : Math.PI + 0.7); og.stroke(); } og.restore(); };
-  const speed = (c, t) => { const P = c.root.position.clone().add(V(0, 0.7, 0)), q = proj(P), q2 = proj(P.clone().addScaledVector(dirW(c, 0, 0, 1), -0.6)); if (!q.ok || !q2.ok) return; let dx = q2.x - q.x, dy = q2.y - q.y; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+  const speed = (c, t) => { const P = c.root.position.clone().add(V(0, 0.7, 0)), q = proj(P), q2 = proj(P.clone().addScaledVector(dirW(c, 0, 0, 1), -0.6)); if (!q.ok || !q2.ok) return; let dx = q2.x - q.x, dy = q2.y - q.y; const L = Math.hypot(dx, dy) || 1; if (L < q.m(0.35)) return; dx /= L; dy /= L;
     og.save(); og.strokeStyle = 'rgba(255,255,255,0.9)'; og.lineCap = 'round'; for (let j = 0; j < 6; j++) { const o = (j - 2.5) * q.m(0.12), s0 = q.m(0.35) + (j % 2) * q.m(0.1), len = q.m(0.5 + 0.25 * ((j * 7) % 3)) * (0.8 + 0.2 * Math.sin(t * 20 + j));
       const x0 = q.x + dx * s0 - dy * o, y0 = q.y + dy * s0 + dx * o; og.lineWidth = 9 * K; og.strokeStyle = INK; og.beginPath(); og.moveTo(x0, y0); og.lineTo(x0 + dx * len, y0 + dy * len); og.stroke(); og.lineWidth = 5 * K; og.strokeStyle = '#ffffff'; og.stroke(); } og.restore(); };
   const dust = (P, t0, t) => { const u = (t - t0) / 0.7; if (u < 0 || u > 1) return; for (let j = 0; j < 6; j++) { const a = j / 6 * Math.PI * 2, q = proj(P.clone().add(V(Math.cos(a) * (0.2 + 0.5 * u), 0.1 + 0.15 * u, Math.sin(a) * (0.2 + 0.5 * u) * 0.5))); if (q.ok) { og.globalAlpha = 1 - u; og.fillStyle = '#e9dcc4'; og.strokeStyle = INK; og.lineWidth = 4 * K; og.beginPath(); og.arc(q.x, q.y, q.m(0.08 + 0.1 * u), 0, 7); og.fill(); og.stroke(); og.globalAlpha = 1; } } };
   const fxPass = (t) => {
-    const W3 = V(-3.2, FY + 1.6, ZB + 0.45), W6 = V(-6.2, FY + 1.6, ZB + 0.45);
+    const W3 = V(-2.55, FY + 1.75, ZB + 0.5), W6 = V(-5.55, FY + 1.75, ZB + 0.5);
     if (t < B.pitch && t > B.yank + 0.3) [THUA, TI, ...XS, ...(t < B.mock ? [DAVE] : [])].forEach(c => shiverLines(c, t));
     if (t > B.open + 0.4) [THUA, TI, XR, XY].forEach(c => shiverLines(c, t));
     for (const [c, t0] of TAKES) emanata(c, t0 + 0.05, t);
@@ -333,7 +348,7 @@ export default async function story(ctx) {
       const shiver = t > B.yank + 0.3;
       [[THUA, DESK.thua], [TI, DESK.ti]].forEach(([c, x], i) => { stand(c, x, CHZ, 0.15 * (i ? -1 : 1), t + i); if (shiver) { hug(c, t + i * 0.3); mood(c, Math.sin(t * 38 + i) > 0 ? 'cold_t' : 'cold', t); } else { type(c, t + i); mood(c, 'calm', t); } chill(c, shiver ? coldK : 0); });
       // Kevin
-      if (t < B.grab) { const p = walk(KEV, [V(-4.9, 0, -24.15), V(-3.2, 0, WZ)], 0.05, B.grab - 0.05, t, 1.5); holdMug(KEV, t); mood(KEV, 'calm', t); }
+      if (t < B.grab) { stand(KEV, -3.2, WZ, Math.PI, t); windowGrab(KEV, 0.05); mood(KEV, 'calm', t); }
       else if (t < B.shut) { const turnK = eio(seg(t, B.turn, B.turn + 0.45)), toDave = t >= B.reply ? 0.75 : t >= B.mock ? yawTo(-3.2, WZ, -1.9, -24.6) : 0.2, ry = t < B.turn ? Math.PI : lerp(Math.PI, toDave + (toDave < 0 ? 2 * Math.PI : 0), turnK) ;
         stand(KEV, -3.2, WZ, ry, t);
         if (t < B.turn) { const crouch = eio(seg(t, B.grab, B.yank)) * (1 - eio(seg(t, B.yank, B.yank + 0.15))); hips(KEV, -0.06 * crouch); windowGrab(KEV, t < B.yank ? 0.05 - 0.05 * crouch : eio(seg(t, B.yank, B.yank + 0.2))); squash(KEV, t > B.yank && t < B.yank + 0.25 ? -0.06 * Math.sin(seg(t, B.yank, B.yank + 0.25) * Math.PI) : 0.04 * crouch); mood(KEV, 'calm', t); }
@@ -349,30 +364,31 @@ export default async function story(ctx) {
         else { DAVE.root.rotation.x = 0.12; mood(DAVE, 'angry', t); arm(DAVE, 'Left', Lw(DAVE, 0.32, 0.85, 0.1)); arm(DAVE, 'Right', Lw(DAVE, -0.32, 0.85, 0.1)); } }
       else { const w = t < B.cut2 ? 1 : 0, k = w ? eio(seg(t, B.slam1 - 0.25, B.slam1)) : eio(seg(t, B.slam2 - 0.25, B.slam2)); stand(DAVE, WIN[w], WZ, Math.PI, t); windowGrab(DAVE, 0.75 - 0.6 * k); hips(DAVE, -0.04 * k); mood(DAVE, 'angry', t); chill(DAVE, 0.5);
         if (t > B.clock - 0.2) { place(DAVE, -6.2, WZ, lerp(Math.PI, 0.3, eio(seg(t, B.clock - 0.2, B.clock + 0.2))), FY); idle(DAVE, t); arm(DAVE, 'Left', Lw(DAVE, 0.12, 0.95, 0.3)); arm(DAVE, 'Right', Lw(DAVE, -0.12, 0.95, 0.3)); mood(DAVE, 'smug', t); } }
+      if (t < B.turn) { mug.visible = true; mug.position.set(-2.25, FY + 1.47, ZB + 0.33); mug.rotation.set(0, 0.4, 0); }   // mug waits on the sill until he turns round
       // breath vapour, papers
       if (shiver) breath(vapor, 0, [THUA, TI, DAVE, KEV], t, 1.1, 0.9, 'vapor');
       flyPapers(t, B.yank + 0.1, [V(-2.1, 0, ZD), V(-6.2, 0, ZD), V(2.1, 0, ZD)]);
-      popOver(0, THUA, B.yank + 0.35, B.freeze + 0.8, t); popOver(1, TI, B.yank + 0.5, B.freeze + 0.8, t);
+      popOver(0, THUA, B.yank + 1.0, B.freeze + 0.8, t); popOver(1, TI, B.yank + 1.15, B.freeze + 0.8, t);
 
       // ---- shots ----
-      if (t < B.grab) { const u = eio(seg(t, 0, B.grab)); cam(V(lerp(-0.6, -1.7, u), lerp(3.6, 2.2, u), lerp(-19.0, -21.2, u)), V(lerp(-3.0, -3.6, u), lerp(1.2, 1.35, u), -24.6), 48); dof(lerp(6, 4, u), 0.003); }   // A1 crane down: office, Kevin crosses to the window
-      else if (t < B.turn) { const u = eio(seg(t, B.grab, B.turn)); shakeAt(t, B.yank + 0.05, 0.4, 0.035); cam(V(lerp(-2.25, -2.45, u), lerp(1.55, 1.6, u), lerp(-23.5, -23.85, u)), V(-3.25, 1.6, ZB + 0.2), 44); dof(2.2, 0.006); }   // A2 behind him: grab… YANK
+      if (t < B.wide) { const u = eio(seg(t, 0, B.wide)); shakeAt(t, B.yank + 0.05, 0.4, 0.035); cam(V(lerp(-1.35, -1.5, u), 1.75, lerp(-23.65, -23.8, u)), V(-3.1, 1.85, ZB + 0.3), 50); dof(2.4, 0.004); }   // A1 side-on: the sash flies up, snow blasts in
+      else if (t < B.turn) { const u = eio(seg(t, B.wide, B.turn)); cam(V(lerp(0.9, 0.3, u), lerp(2.9, 2.5, u), lerp(-19.6, -20.1, u)), V(lerp(-1.4, -1.9, u), 1.3, -24.2), 52); dof(lerp(5.2, 4.6, u), 0.002); }   // A2 wide: the whole office reacts
       else if (t < B.freeze) { const u = eio(seg(t, B.turn, B.freeze)), h = headC(KEV); cam(V(-3.65, lerp(1.5, 1.55, u), lerp(-23.0, -23.55, u)), h.clone().add(V(0, -0.1, 0)), 40); dof(lerp(2.3, 1.8, u), 0.01); }   // A3 front: deadpan turn, snow blowing past
       else if (t < B.whipB) { const u = eio(seg(t, B.freeze, B.whipB)), h = headC(THUA); cam(V(-1.15 + 0.1 * u, 1.5, -22.35 - 0.15 * u), h.clone().add(V(0, 0.02, 0)), 40); dof(1.35, 0.012); }   // B1 Thua: chattering teeth
-      else if (t < B.mock) { const A = headC(TI), Bh = headC(DAVE); cam(V(4.2, 1.85, -21.9), whip(t, B.whipB + 0.12, A, Bh).add(V(0, -0.1, 0)), 36, t > B.whipB + 0.12 && t < B.whipB + 0.38 ? 0.05 : 0); dof(2.3, 0.008); }   // B2 Ti → whip → Dave shivering
-      else if (t < B.inface) { const p = DAVE.root.position; cam(V(p.x + 0.4, 1.85, -22.2), V(p.x - 0.3, 1.25, p.z), 44); dof(2.2, 0.006); }   // C1 Dave storms over
+      else if (t < B.mock) { const A = headC(TI), Bh = headC(DAVE); cam(V(5.0, 1.8, -21.75), whip(t, B.whipB + 0.12, A, Bh).add(V(0, -0.08, 0)), 40, t > B.whipB + 0.12 && t < B.whipB + 0.38 ? 0.05 : 0); dof(2.3, 0.008); }   // B2 Ti → whip → Dave shivering
+      else if (t < B.inface) { const p = DAVE.root.position; cam(V(p.x + 0.5, 1.95, -22.25), V(p.x - 0.2, 1.5, p.z), 50); dof(2.3, 0.005); }   // C1 Dave storms over
       else if (t < B.reply) { const u = eio(seg(t, B.inface, B.reply)); cam(V(-4.4 + 0.15 * u, 1.35, -24.5 - 0.05 * u), V(-1.85, 1.55, -24.6), 40); dof(2.5, 0.007); }   // C2 two-shot, low: Dave in his face
       else if (t < B.rxn) { const u = eio(seg(t, B.reply, B.rxn)), h = headC(KEV), f = dirW(KEV, 0, 0, 1); cam(V(lerp(-2.45, -2.65, u), 1.5, lerp(-23.7, -24.0, u)), h.clone().add(V(0, -0.1, 0)), 36); dof(h.distanceTo(camera.position), 0.012); }   // D1 Kevin sips… "Trust me"
       else if (t < B.shut) { const h = headC(DAVE), f = dirW(DAVE, 0, 0, 1); cam(V(-3.0, 1.55, -23.6), h.clone().add(V(0, -0.05, 0)), 34, 0.04); dof(1.0, 0.014); }   // D2 Dave: eye twitch
-      else if (t < B.cut2) { shakeAt(t, B.slam1, 0.35, 0.05); cam(V(-1.75, 1.7, -24.75), V(-3.4, 1.55, ZB + 0.35), 50); dof(1.8, 0.005); }   // E1 SLAM
-      else if (t < B.clock) { shakeAt(t, B.slam2, 0.35, 0.05); cam(V(-4.75, 1.7, -24.75), V(-6.4, 1.55, ZB + 0.35), 50); dof(1.8, 0.005); }   // E1b SLAM #2
+      else if (t < B.cut2) { shakeAt(t, B.slam1, 0.35, 0.05); cam(V(-1.4, 1.75, -23.7), V(-3.1, 1.85, ZB + 0.3), 50); dof(2.4, 0.004); }   // E1 SLAM
+      else if (t < B.clock) { shakeAt(t, B.slam2, 0.35, 0.05); cam(V(-4.4, 1.75, -23.7), V(-6.1, 1.85, ZB + 0.3), 50); dof(2.4, 0.004); }   // E1b SLAM #2
       else { const u = eio(seg(t, B.clock, B.pitch)); cam(V(-0.8 + 0.1 * u, FY + 2.95, ZB + 1.25 - 0.25 * u), CLK.clone(), 38); dof(1.1, 0.01); }   // E2 clock time-lapse
     }
     else if (!morning) {
       // ===== 3 pm pitch; room sealed, air goes stale =====
       haze(Math.min(0.78, 0.12 + seg(t, B.pitch, B.ppm) * 0.35 + seg(t, B.ppm, B.study) * 0.3));
       const sleepy = seg(t, B.blank + 0.6, B.blank + 1.6);
-      const AUD = [[KEV, 0.35, -24.05], [THUA, 1.0, -23.75], [TI, 3.45, -23.75], [GREEN, 4.15, -24.1], [XR, -0.35, -24.55], [XP, 2.45, -23.4], [XT, 4.8, -24.65], [XY, 5.1, -23.7]];
+      const AUD = [[KEV, 0.35, -24.05], [THUA, 1.0, -23.75], [TI, 3.45, -23.75], [GREEN, 4.15, -24.1], [XR, -0.35, -24.55], [XP, 5.7, -23.9], [XT, 4.8, -24.65], [XY, 5.1, -23.7]];
       AUD.forEach(([c, x, z], i) => { stand(c, x, z, yawTo(x, z, DX + 0.6, ZB + 0.75), t + i);
         if (c === KEV) { holdMug(KEV, t, t > B.plant + 0.9 && t < B.plant + 2.0 ? Math.sin(seg(t, B.plant + 0.9, B.plant + 2.0) * Math.PI) : 0); mood(KEV, 'smug', t); return; }
         if (t < B.blank) { mood(c, 'listen', t); headTurn(c, 0, 0.12 * Math.max(0, Math.sin(t * 3 + i))); return; }   // nodding along
@@ -395,20 +411,20 @@ export default async function story(ctx) {
         const h = headC(DAVE); bag.visible = true; bag.position.copy(h).add(V(0, 0.1 + 2.2 * (1 - drop * drop), 0)); bag.rotation.set(0, DAVE.root.rotation.y + 0.35, DAVE.root.rotation.z); const sq = land ? Math.sin(seg(t, B.ana + 0.6, B.ana + 0.9) * Math.PI) * 0.15 : 0; bag.scale.set(1 + sq, 1 - sq, 1 + sq);
         bag.pull.position.y = -0.25 + 0.45 * eio(seg(t, B.ana + 0.9, B.ana + 1.3)); if (land) squash(DAVE, 0.08 * Math.sin(seg(t, B.ana + 0.6, B.ana + 0.85) * Math.PI)); shakeAt(t, B.ana + 0.6, 0.2, 0.02); shakeAt(t, bonk, 0.3, 0.05); }
       // CO₂
-      if (t >= B.why && t < B.ppm) breath(bubbles, 0, t < B.aud ? [DAVE] : [THUA, TI, GREEN, KEV], t, 1.4, 1.6, 'co2');
+      if (t >= B.why && t < B.aud) breath(bubbles, 0, [DAVE], t, 0.9, 1.5, 'co2', 2.2); else if (t >= B.aud && t < B.ppm) breath(bubbles, 0, [THUA, TI, GREEN, KEV], t, 1.2, 1.6, 'co2', 1.5);
       if (t >= B.ppm) { breath(bubbles, 0, [DAVE, THUA, TI, KEV], t, 1.4, 1.6, 'co2'); fill(Math.round(10 + 110 * seg(t, B.ppm, B.study)), t); }
 
       // ---- shots ----
-      if (t < B.hero) { const u = eio(seg(t, B.pitch, B.hero)); cam(V(lerp(1.0, 1.4, u), 1.85, lerp(-21.6, -22.4, u)), V(2.0, 1.75, ZB + 0.6), 46); dof(lerp(3.7, 2.9, u), 0.005); }   // F1 over the audience
+      if (t < B.hero) { const u = eio(seg(t, B.pitch, B.hero)); cam(V(lerp(2.0, 2.3, u), 1.85, lerp(-21.6, -22.4, u)), V(1.9, 1.75, ZB + 0.6), 46); dof(lerp(3.7, 2.9, u), 0.005); }   // F1 over the audience
       else if (t < B.blank) { const u = eio(seg(t, B.hero, B.blank)); cam(V(lerp(2.0, 1.85, u), lerp(0.95, 1.0, u), lerp(-23.9, -24.15, u)), V(1.75, 1.8, ZB + 0.6), 50); dof(1.4, 0.007); }   // F2 low hero, pointer taps the chart
       else if (t < B.why) { const u = eio(seg(t, B.blank, B.why)), dz = lerp(0.9, 2.2, u), fov = 2 * Math.atan(0.36 / dz) * 180 / Math.PI, h = headC(DAVE); cam(h.clone().add(V(0, 0.02, dz)), h.clone().add(V(0, -0.05, 0)), fov, -0.08 * u); dof(dz, 0.014); }   // G dolly-zoom: blank
       else if (t < B.aud) { const u = eio(seg(t, B.why, B.aud)), h = headC(DAVE); cam(h.clone().add(V(1.05 - 0.15 * u, 0.05, 0.8 + 0.1 * u)), h.clone().add(V(0.1, -0.05, 0.35)), 40); dof(1.35, 0.008); }   // H1 profile: CO₂ puffs
       else if (t < B.ppm) { DAVE.root.visible = false; const u = eio(seg(t, B.aud, B.ppm)); cam(V(2.2, 1.6, -25.65), V(lerp(3.7, 2.4, u), 1.5, -23.9), 50); dof(1.9, 0.006); }   // H2 audience from Dave's spot
       else if (t < B.top) { const u = eio(seg(t, B.ppm, B.top)); cam(V(lerp(-2.6, -1.0, u), lerp(3.6, 4.0, u), lerp(-18.6, -19.4, u)), V(1.6, 1.2, -24.0), 44); }   // I1 high wide: filling up
-      else if (t < B.study) { const u = (t - B.top) / (B.study - B.top), a = -0.6 + 0.9 * u; cam(V(2.2 + 3.0 * Math.sin(a), 3.7, -24.4 + 3.0 * Math.cos(a)), V(2.2, 1.0, -24.4), 52); }   // I2 orbit from above
-      else if (t < B.ana) { DAVE.root.visible = false; stick.visible = false; const u = seg(t, B.study, B.ana); cam(V(2.2, 1.6, -25.65), V(lerp(3.9, 0.5, eio(u)), 1.5, -23.9), 50); dof(1.9, 0.006); }   // J pan: nodding off, faceplant, Kevin awake
-      else if (t < B.stumble) { const u = eio(seg(t, B.ana, B.stumble)); cam(V(2.2, lerp(1.85, 1.9, u), lerp(-22.1, -22.4, u)), V(2.2, 1.8, ZB + 0.6), 46); dof(3.0, 0.005); }   // K1 the bag drops
-      else { const u = eio(seg(t, B.stumble, B.morn)); cam(V(2.2, 2.0, lerp(-20.8, -21.3, u)), V(2.2, 1.9, ZB + 0.5), 52); dof(3.6, 0.004); }   // K2 stumbling vs "2 + 2 = ?"
+      else if (t < B.study) { const u = (t - B.top) / (B.study - B.top), a = -0.6 + 0.9 * u; cam(V(1.6 + 2.6 * Math.sin(a), 4.0, -24.6 + 2.6 * Math.cos(a)), V(1.6, 1.1, -24.6), 54); }   // I2 orbit from above
+      else if (t < B.ana) { DAVE.root.visible = false; stick.visible = false; const u = seg(t, B.study, B.ana); cam(V(2.2, 1.6, -25.65), V(lerp(3.9, 0.5, eio(u)), 1.8, -23.9), 50); dof(1.9, 0.006); }   // J pan: nodding off, faceplant, Kevin awake
+      else if (t < B.stumble) { const u = eio(seg(t, B.ana, B.stumble)); cam(V(1.75, lerp(1.85, 1.9, u), lerp(-22.3, -22.6, u)), V(1.7, 1.85, ZB + 0.6), 48); dof(2.8, 0.005); }   // K1 the bag drops
+      else { const u = eio(seg(t, B.stumble, B.morn)); cam(V(1.95, 2.05, lerp(-20.2, -20.7, u)), V(1.95, 1.9, ZB + 0.5), 54); dof(4.2, 0.004); }   // K2 stumbling vs "2 + 2 = ?"
     }
     else {
       // ===== next morning: payoff =====
@@ -426,13 +442,16 @@ export default async function story(ctx) {
       if (t > B.open) breath(vapor, 0, [THUA, TI, DAVE], t, 1.1, 0.9, 'vapor');
       flyPapers(t, B.open + 0.1, [V(-2.1, 0, ZD), V(2.1, 0, ZD)]);
       // shots
-      if (t < B.open - 0.6) { const u = eio(seg(t, B.morn, B.open - 0.6)), h = headC(DAVE); cam(V(lerp(2.8, 0.3, u), 1.6, lerp(-19.3, -19.9, u)), h.clone().add(V(0, -0.25, 0)), 44); dof(h.distanceTo(camera.position), 0.004); }   // L1 tracking: straight past Kevin
-      else if (t < B.kev) { const u = eio(seg(t, B.open - 0.6, B.kev)); shakeAt(t, B.open + 0.05, 0.35, 0.03); cam(V(lerp(-2.75, -2.95, u), lerp(1.45, 1.5, u), lerp(-23.3, -23.0, u)), V(-3.2, 1.65, ZB + 0.3), 44); dof(2.2, 0.006); }   // L2 he flings it open, breathes in
+      if (t < B.open - 0.6) { const u = eio(seg(t, B.morn, B.open - 0.6)), h = headC(DAVE).lerp(headC(KEV), 0.4); cam(V(lerp(1.2, -0.3, u), 1.6, lerp(-19.4, -19.8, u)), h.add(V(0, -0.2, 0)), 46); dof(camera.position.distanceTo(KEV.root.position), 0.003); }   // L1 tracking: straight past Kevin
+      else if (t < B.open + 0.45) { shakeAt(t, B.open + 0.05, 0.35, 0.03); cam(V(-1.4, 1.75, -23.7), V(-3.1, 1.85, ZB + 0.3), 50); dof(2.4, 0.004); }   // L2 side-on: he throws it open
+      else if (t < B.kev) { const u = eio(seg(t, B.open + 0.45, B.kev)), h = headC(DAVE); cam(V(-3.0, 1.55, lerp(-23.3, -23.6, u)), h.clone().add(V(0, -0.1, 0)), 42); dof(h.distanceTo(camera.position), 0.008); }   // L3 his face: bliss   // L2 he flings it open, breathes in
       else { const u = eio(seg(t, B.kev, DUR)), h = headC(KEV); cam(V(KP.x + 0.15, 1.45, KP.z + lerp(1.9, 1.55, u)), h.clone().add(V(0, -0.02, 0)), 38); dof(lerp(1.9, 1.55, u), 0.012); }   // M Kevin to camera: toast
     }
 
+    { const cp = camera.position; for (const sp of bubbles.concat(vapor)) if (sp.visible && sp.position.distanceTo(cp) < 0.9) sp.visible = false;
+      for (let i = 0; i < NS; i++) { const dx = snowP[i * 3] - cp.x, dy = snowP[i * 3 + 1] - cp.y, dz = snowP[i * 3 + 2] - cp.z; if (dx * dx + dy * dy + dz * dz < 0.6) snowP[i * 3 + 1] = -50; } snowG.attributes.position.needsUpdate = true; }
     toonPass(t);
-    for (const sh of SHAFTS) { const c = camera.position; sh.visible = !(Math.abs(c.x - sh.userData.x) < 1.7 && c.z < ZB + 5.8 && c.y < FY + 3.3); }
+    for (const sh of SHAFTS) { const c = camera.position; sh.visible = !(Math.abs(c.x - sh.userData.x) < 2.4 && c.z < ZB + 5.8 && c.y < FY + 3.3); }
     ALL.forEach(c => SR.updateLimbs(c));
     const f = V(0, 1, -23); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(SUNDIR, 60); const sc = sun.shadow.camera; sc.left = sc.bottom = -12; sc.right = sc.top = 12; sc.near = 1; sc.far = 140; sc.updateProjectionMatrix();
     U.uTime.value = t; post.render();
@@ -440,9 +459,10 @@ export default async function story(ctx) {
     og.clearRect(0, 0, WW, HH); og.drawImage(canvas, 0, 0);
     card('JANUARY', wt('hook', 'january') - 0.1, B.freeze, t, 300, 150, '#bfe3ff');
     card('-8°C OUTSIDE', S('freeze'), B.mock, t, 300, 120, '#bfe3ff');
-    card('11:00 AM', S('shut') - 0.05, B.clock + 0.4, t, 300, 130);
+    card('11:00 AM', B.slam1 + 0.55, B.clock + 0.4, t, 300, 130);
     card('3:00 PM', B.clock + 0.9, wt('pitch', 'biggest'), t, 300, 140);
     card('?!', wt('blank', 'forgot'), B.why, t, 330, 200, '#ffffff', 0.05);
+    molecule(wt('why', 'carbon') - 0.15, B.ppm - 0.05, t);
     ppm(B.ppm + 0.05, B.study, t);
     card('HARVARD STUDY', S('study') - 0.05, B.ana, t, 95, 80, '#ffffff', 0);
     graph(wt('study', 'harvard') + 0.2, B.ana, t);
